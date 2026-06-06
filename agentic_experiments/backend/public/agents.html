@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Agents Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="agents.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+
+    <main class="container">
+      <header class="hero reveal">
+        <p class="eyebrow">Agent Runtime</p>
+        <h1>Live Agents Dashboard</h1>
+        <p class="subtitle">
+          Auto-refreshing snapshot of runtime health, agents, and session activity.
+        </p>
+      </header>
+
+      <section class="panel reveal" style="--delay: 90ms">
+        <div class="panel-head">
+          <h2>Runtime Status</h2>
+          <div class="actions">
+            <button id="refreshButton" class="btn btn-secondary">Refresh now</button>
+            <a class="btn btn-primary link-btn" href="/">Back to Runner</a>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <p class="stat-label">Framework</p>
+            <p id="frameworkName" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Agent</p>
+            <p id="agentName" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Registered Tools</p>
+            <p id="toolCount" class="stat-value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Sessions</p>
+            <p id="sessionCount" class="stat-value">0</p>
+          </article>
+        </div>
+
+        <p id="lastUpdated" class="meta">Last updated: never</p>
+      </section>
+
+      <section class="panel reveal" style="--delay: 180ms">
+        <div class="panel-head">
+          <h2>Live Agents</h2>
+        </div>
+        <div id="liveAgents" class="list-wrap"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 260ms">
+        <div class="panel-head">
+          <h2>Recent Sessions</h2>
+        </div>
+        <div id="sessionList" class="list-wrap"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 340ms">
+        <div class="panel-head">
+          <h2>Raw Snapshot</h2>
+        </div>
+        <pre id="rawOutput" class="output" aria-live="polite">Waiting for first update...</pre>
+      </section>
+    </main>
+
+    <script src="agents.js"></script>
+  </body>
+</html>

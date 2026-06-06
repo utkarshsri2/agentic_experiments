@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic Experiments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+
+    <main class="container">
+      <header class="hero reveal">
+        <p class="eyebrow">Agentic Workspace</p>
+        <h1>Experiment Runner</h1>
+        <p class="subtitle">
+          A minimal interface to validate backend health and submit experiment runs.
+        </p>
+        <p class="subtitle">
+          Open the <a href="/agents">live agents dashboard</a> for real-time framework status.
+        </p>
+      </header>
+
+      <section class="panel reveal" style="--delay: 120ms">
+        <div class="panel-head">
+          <h2>Health Check</h2>
+          <button id="healthButton" class="btn btn-secondary">Check /health</button>
+        </div>
+        <pre id="healthOutput" class="output" aria-live="polite">No checks yet.</pre>
+      </section>
+
+      <section class="panel reveal" style="--delay: 220ms">
+        <div class="panel-head">
+          <h2>Run Experiment</h2>
+        </div>
+
+        <form id="runForm" class="form">
+          <label for="experimentId">Experiment ID</label>
+          <input id="experimentId" name="experimentId" placeholder="exp_001" required />
+
+          <label for="input">Input (JSON or text)</label>
+          <textarea
+            id="input"
+            name="input"
+            rows="5"
+            placeholder='{"topic":"prompt variant A"}'
+          ></textarea>
+
+          <button type="submit" class="btn btn-primary">POST /run</button>
+        </form>
+
+        <pre id="runOutput" class="output" aria-live="polite">No runs yet.</pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
