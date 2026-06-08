@@ -46,6 +46,29 @@ Frontend:
 - Use the Health Check card to call `/health`.
 - Use the Run Experiment form to post to `/run`.
 - Open `http://localhost:3000/agents` to view live agent and session status.
+- Open `http://localhost:3000/rca` to use the RCA command center.
+
+RCA workflow:
+
+- Sync P1/P2 tickets from Jira and ServiceNow.
+- Create an RCA workflow from a discovered ticket.
+- Capture root cause, contributing factors, corrective actions, validation plan, and quality notes.
+- Create an RCA page in Confluence or SNOW.
+- Publish a KB article in SNOW once the RCA is complete.
+
+CLI script:
+
+```bash
+node agentic_experiments/scripts/rca-flow.js sync --sources jira,snow --priorities P1,P2 --limit 8
+node agentic_experiments/scripts/rca-flow.js demo
+```
+
+Environment variables for live integrations:
+
+- `JIRA_BASE_URL`, `JIRA_PROJECT_KEY`, `JIRA_EMAIL`, `JIRA_API_TOKEN`
+- `SNOW_BASE_URL`, `SNOW_USER`, `SNOW_PASSWORD`
+- `CONFLUENCE_BASE_URL`, `CONFLUENCE_SPACE_KEY`
+- `RCA_PAGE_TARGET`, `SNOW_KB_BASE_URL`
 
 ## Agentic framework
 
@@ -82,3 +105,5 @@ docker run --rm -p 3000:3000 agentic-experiments-backend
 ```
 
 This workspace is intentionally lightweight so you can adapt it to your stack quickly.
+
+Architecture document: [ARCHITECTURE.md](ARCHITECTURE.md)

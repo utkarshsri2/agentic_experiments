@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RCA Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="rca.css" />
+  </head>
+  <body>
+    <div class="page-orb page-orb-a"></div>
+    <div class="page-orb page-orb-b"></div>
+
+    <main class="shell">
+      <header class="masthead">
+        <div class="masthead-left">
+          <div class="brand-row">
+            <img class="whirlpool-logo" src="WHR_Logo.png" alt="Whirlpool Corporation logo" />
+            <div class="brand-copy">
+              <p class="brand-overline">Whirlpool Corporation</p>
+              <p class="brand-title">Incident Governance Console</p>
+            </div>
+          </div>
+          <p class="eyebrow">RCA workflow</p>
+          <h1>Command Center for P1 and P2 incident RCA</h1>
+          <p class="lede">
+            Pull tickets from Jira and ServiceNow, turn them into RCA tracks, create the page in Confluence or SNOW, and publish the KB article after completion.
+          </p>
+        </div>
+
+        <div class="masthead-right">
+          <label class="role-switch" for="roleSelect">
+            <span>Portal role</span>
+            <select id="roleSelect">
+              <option value="admin">Admin</option>
+              <option value="ams_team" selected>AMS Team</option>
+            </select>
+          </label>
+          <p class="role-hint" id="roleHint"></p>
+          <a class="ghost-link" href="/">Back to experiment runner</a>
+        </div>
+      </header>
+
+      <section class="metrics" id="metrics"></section>
+
+      <section class="grid">
+        <article class="panel span-7">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow compact">Ticket intake</p>
+              <h2>Pull P1 / P2 tickets</h2>
+            </div>
+            <button class="btn btn-primary" id="syncTicketsButton">Sync sources</button>
+          </div>
+
+          <form id="syncForm" class="filter-form">
+            <label>
+              Sources
+              <select id="sources" multiple>
+                <option value="jira" selected>Jira</option>
+                <option value="snow" selected>ServiceNow</option>
+              </select>
+            </label>
+            <label>
+              Priorities
+              <select id="priorities" multiple>
+                <option value="P1" selected>P1</option>
+                <option value="P2" selected>P2</option>
+              </select>
+            </label>
+            <label>
+              Limit
+              <input id="limit" type="number" min="1" max="25" value="8" />
+            </label>
+          </form>
+
+          <div id="ticketList" class="card-stack"></div>
+        </article>
+
+        <aside class="panel span-5">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow compact">Workflow controls</p>
+              <h2>Create, track, and close RCAs</h2>
+            </div>
+          </div>
+
+          <div id="activity" class="activity"></div>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow compact">RCA board</p>
+            <h2>Active RCA workflows</h2>
+          </div>
+          <button class="btn btn-secondary" id="refreshButton">Refresh board</button>
+        </div>
+
+        <div id="workflowList" class="workflow-grid"></div>
+      </section>
+    </main>
+
+    <script src="rca.js"></script>
+  </body>
+</html>

@@ -18,10 +18,7 @@ body {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
   color: var(--text);
-  background:
-    radial-gradient(circle at 5% 0%, #fff5d8 0%, transparent 35%),
-    radial-gradient(circle at 85% 15%, #d9f1ff 0%, transparent 45%),
-    linear-gradient(180deg, #f9f7f1 0%, #e9f2f5 100%);
+  background: #ffffff;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -35,6 +32,26 @@ body {
 
 .hero {
   margin-bottom: 1.2rem;
+}
+
+.brand-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.65rem;
+}
+
+.brand-logo {
+  height: 2.1rem;
+  width: auto;
+}
+
+.brand-name {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #516a87;
 }
 
 .eyebrow {
@@ -164,6 +181,7 @@ textarea {
   opacity: 0.32;
   z-index: 1;
   pointer-events: none;
+  display: none;
 }
 
 .bg-orb-a {
@@ -206,5 +224,11 @@ textarea {
   .btn,
   #healthButton {
     width: 100%;
+  }
+
+  .brand-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
   }
 }

@@ -5,8 +5,10 @@
   "description": "Minimal runnable backend for agentic experiments",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "start": "node --env-file=.env src/server.js",
+    "dev": "nodemon --exec \"node --env-file=.env\" src/server.js",
+    "rca:sync": "node ../scripts/rca-flow.js sync",
+    "rca:demo": "node ../scripts/rca-flow.js demo"
   },
   "dependencies": {
     "express": "^4.19.2"
